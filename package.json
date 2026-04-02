@@ -1,0 +1,73 @@
+{
+  "name": "youtube-desktop",
+  "version": "1.0.0",
+  "description": "Secure YouTube desktop app built with Electron and TypeScript.",
+  "main": "build/main/main.js",
+  "scripts": {
+    "clean": "node -e \"const fs=require('fs'); fs.rmSync('build',{recursive:true,force:true}); fs.rmSync('dist',{recursive:true,force:true});\"",
+    "build": "tsc -p tsconfig.json",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dist": "npm run clean && npm run build && electron-builder --win nsis",
+    "dist:portable": "npm run clean && npm run build && electron-builder --win portable",
+    "dist:all": "npm run clean && npm run build && electron-builder --win nsis portable"
+  },
+  "keywords": [
+    "electron",
+    "youtube",
+    "desktop",
+    "adblock"
+  ],
+  "author": "youtube-desktop contributors",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "@ghostery/adblocker-electron": "^2.14.1",
+    "cross-fetch": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "electron": "^41.1.1",
+    "electron-builder": "^26.8.1",
+    "typescript": "^5.8.3"
+  },
+  "build": {
+    "appId": "com.github.youtube-desktop",
+    "productName": "YouTube Desktop",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "build/**/*",
+      "package.json",
+      "assets/**/*"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-win-${arch}.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "${productName}-Setup-${version}.exe"
+    }
+  }
+}
